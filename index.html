@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>North Star Public Adjusting — Property Damage Claims</title>
+  <meta name="claude:search" content="Homepage for a public adjusting company that helps property owners with insurance claims. Visitors read case results, see damage types by category, open an FAQ and submit a claim form. Clean white and blue layout with a dotted globe hero, thin guide lines and a floating call button on phones.">
+  <meta name="description" content="Licensed public adjusters fighting for the full insurance settlement you deserve. No upfront cost. Contingency-only.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="North Star Public Adjusting — Property Damage Claims">
+  <meta property="og:description" content="Licensed public adjusters fighting for the full insurance settlement you deserve. No upfront cost.">
+  <meta property="og:image" content="/assets/northstar-logo.png">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/400-italic.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/600.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/600-italic.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ ICON SPRITE ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m10 7 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m14 7-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M20.5 16.6v2.6a1.8 1.8 0 0 1-2 1.8 17.6 17.6 0 0 1-7.7-2.7 17.3 17.3 0 0 1-5.3-5.3A17.6 17.6 0 0 1 2.8 5.3a1.8 1.8 0 0 1 1.8-2h2.6a1.8 1.8 0 0 1 1.8 1.6c.1.8.3 1.7.6 2.5a1.8 1.8 0 0 1-.4 1.9L8.1 10.4a14 14 0 0 0 5.3 5.3l1.1-1.1a1.8 1.8 0 0 1 1.9-.4c.8.3 1.6.5 2.5.6a1.8 1.8 0 0 1 1.6 1.8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-burger" viewBox="0 0 24 24"><path d="M4 7h16M8 12h12M4 17h16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 32 32"><path d="M16 5c.9 5.6 4.4 9.1 10 10-5.6.9-9.1 4.4-10 10-.9-5.6-4.4-9.1-10-10 5.6-.9 9.1-4.4 10-10Z" fill="currentColor"/></symbol>
+    <!-- Benefit / insight icons (two-tone line) -->
+    <symbol id="i-coins" viewBox="0 0 32 32"><path d="M25.33 14c0 1.84-4.18 3.33-9.33 3.33S6.67 15.84 6.67 14m18.66-5.33c0-1.85-4.18-3.34-9.33-3.34S6.67 6.82 6.67 8.67v16c0 1.84 4.18 3.33 9.33 3.33s9.33-1.49 9.33-3.33v-16Z" fill="none" stroke="#0366FF" stroke-width="1.5"/><path opacity=".3" d="M25.33 8.67C25.33 10.5 21.15 12 16 12s-9.33-1.5-9.33-3.33m18.66 10.66c0 1.84-4.18 3.34-9.33 3.34s-9.33-1.5-9.33-3.34" fill="none" stroke="#0366FF" stroke-width="1.5"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 32 32"><path d="M6.67 4.67h18.66v21.96c0 .83-.95 1.3-1.61.8l-2.5-1.93a1 1 0 0 0-1.15-.05l-2.99 1.92a2 2 0 0 1-2.16 0l-2.99-1.92a1 1 0 0 0-1.15.05l-2.5 1.93c-.66.5-1.61.03-1.61-.8V4.67Z" fill="none" stroke="#0366FF" stroke-width="1.5"/><path d="M4 4.67h24" stroke="#0366FF" stroke-width="1.5" stroke-linecap="round"/><path opacity=".3" d="M12 12.67h4M12 18h4M20 12.67h.67M20 18h.67" stroke="#0366FF" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-case" viewBox="0 0 32 32"><path d="m17.15 19.08 10.76-3.22a2 2 0 0 0 1.42-1.92v-3.37a2 2 0 0 0-2-2H4.67a2 2 0 0 0-2 2v3.37a2 2 0 0 0 1.42 1.92l10.76 3.22c.75.23 1.55.23 2.3 0Z" fill="none" stroke="#0366FF" stroke-width="1.5"/><path opacity=".3" d="M16 15.43v-2.29" stroke="#0366FF" stroke-width="1.5" stroke-linecap="round"/><path d="M3.78 15.43V24a4 4 0 0 0 4 4h16.44a4 4 0 0 0 4-4v-8.57" fill="none" stroke="#0366FF" stroke-width="1.5"/><path opacity=".3" d="M20.44 8.57V6a2 2 0 0 0-2-2h-4.88a2 2 0 0 0-2 2v2.57" fill="none" stroke="#0366FF" stroke-width="1.5"/></symbol>
+    <symbol id="i-document" viewBox="0 0 32 32"><rect x="10.77" y="1" width="19.35" height="24.19" rx="4" transform="rotate(15 10.77 1)" fill="none" stroke="#C1DAFD" stroke-width="1.5"/><rect x="3" y="6.14" width="19.35" height="24.19" rx="4" fill="#fff" stroke="#0366FF" stroke-width="1.5"/><path opacity=".33" d="M7.84 12.19h9.68M7.84 18.24h9.68M7.84 24.29h4.84" stroke="#0366FF" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-hide" viewBox="0 0 32 32"><path opacity=".3" d="m25.95 5.95-20 20" stroke="#0366FF" stroke-width="1.5" stroke-linecap="round"/><path d="M24.8 11.27a.75.75 0 0 1 1.06-.01 13.3 13.3 0 0 1 2.53 3.34c.48.87.48 1.93 0 2.8A14.3 14.3 0 0 1 16 24.75c-1.21 0-2.39-.15-3.52-.44a.75.75 0 0 1 .37-1.45c1 .25 2.06.39 3.15.39a12.8 12.8 0 0 0 11.07-6.56c.24-.43.24-.95 0-1.38a11.8 11.8 0 0 0-2.26-2.98.75.75 0 0 1-.01-1.06ZM16 7.25c1.27 0 2.5.17 3.67.48.78.21 1.54.49 2.26.82l-1.13 1.14a11.6 11.6 0 0 0-4.8-.94 12.8 12.8 0 0 0-11.07 6.56c-.24.43-.24.95 0 1.38a11.7 11.7 0 0 0 2.79 3.46l1.53 1.08-1.12 1.12a13.3 13.3 0 0 1-4.52-4.95 2.9 2.9 0 0 1 0-2.81A14.3 14.3 0 0 1 16 7.25Z" fill="#0366FF"/><path opacity=".3" d="M12 16a4 4 0 0 1 4-4" fill="none" stroke="#0366FF" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 32 32"><rect x="2.67" y="8" width="26.67" height="21.33" rx="5" fill="none" stroke="#0366FF" stroke-width="1.5"/><path opacity=".3" d="M25.33 8.67a5 5 0 0 0-5.88-4.8L6.66 6.52a5 5 0 0 0-4 4.9v5.91" fill="none" stroke="#0366FF" stroke-width="1.5"/><path opacity=".3" d="M8 23.33h8" stroke="#0366FF" stroke-width="1.5" stroke-linecap="round"/><path d="M29.33 15.33h-6a3.33 3.33 0 0 0 0 6.67h6v-6.67Z" fill="none" stroke="#0366FF" stroke-width="1.5"/><path d="M23.33 18.67h.27" stroke="#0366FF" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-message" viewBox="0 0 32 32"><path d="M16 2.67a13.33 13.33 0 1 1-6.6 24.92 1.2 1.2 0 0 0-.86-.09l-4.3 1.53a1 1 0 0 1-1.53-1.53l1.57-4.44c.1-.27.07-.58-.07-.83A13.33 13.33 0 0 1 16 2.67Z" fill="none" stroke="#0366FF" stroke-width="1.5"/><g fill="#0366FF" opacity=".3"><circle cx="9.4" cy="16.07" r="1.67"/><circle cx="16.07" cy="16.07" r="1.67"/><circle cx="22.73" cy="16.07" r="1.67"/></g></symbol>
+    <!-- Damage type icons (gray line) -->
+    <symbol id="d-storm" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19h15a5 5 0 0 0 0-10 7 7 0 0 0-13.4-1A5.5 5.5 0 0 0 9 19Z"/><path d="m11 22-1 3M15 22l-1 3M19 22l-1 3M23 22l-1 3M13 26l-1 3M17 26l-1 3M21 26l-1 3"/></g></symbol>
+    <symbol id="d-tornado" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M4 6h24M7 11h18M10 16h13M13 21h8M15 26h4"/></g></symbol>
+    <symbol id="d-snow" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 16 6l11 9M8 13v14h16V13"/><path d="M14 27v-6h4v6"/><path d="M5 15c2 1 3 0 4 1s2 2 4 1 3 0 4 1 3 0 4-1 3 0 6-1"/></g></symbol>
+    <symbol id="d-hurricane" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="16" cy="16" r="3"/><path d="M16 13c0-5 4-8 9-8-3 1-5 3-6 6M19 16c5 0 8 4 8 9-1-3-3-5-6-6M16 19c0 5-4 8-9 8 3-1 5-3 6-6M13 16c-5 0-8-4-8-9 1 3 3 5 6 6"/></g></symbol>
+    <symbol id="d-hail" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h15a5 5 0 0 0 0-10 7 7 0 0 0-13.4-1A5.5 5.5 0 0 0 9 18Z"/><circle cx="11" cy="23" r="1.4"/><circle cx="17" cy="23" r="1.4"/><circle cx="23" cy="23" r="1.4"/><circle cx="14" cy="28" r="1.4"/><circle cx="20" cy="28" r="1.4"/></g></symbol>
+    <symbol id="d-lightning" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 3 8 18h7l-2 11 11-16h-7l1-10Z"/></g></symbol>
+    <symbol id="d-palm" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M17 29c0-6 1-12-1-17"/><path d="M16 12c-3-4-8-4-11-2 4 0 7 1 9 3M16 12c2-4 7-5 11-3-4 0-7 1-9 3M16 12c-1-4 1-8 5-9-2 2-3 5-3 8"/><path d="M5 29h22"/></g></symbol>
+    <symbol id="d-water" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4s-8 9-8 15a8 8 0 0 0 16 0c0-6-8-15-8-15Z"/><path d="M12 20a4 4 0 0 0 4 4"/></g></symbol>
+    <symbol id="d-fire" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M16 29a9 9 0 0 1-9-9c0-6 6-8 6-15 4 3 5 6 5 9 1-1 2-3 2-5 3 3 5 7 5 11a9 9 0 0 1-9 9Z"/><path d="M16 29a4 4 0 0 1-4-4c0-3 4-5 4-8 2 2 4 5 4 8a4 4 0 0 1-4 4Z"/></g></symbol>
+    <symbol id="d-shield" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3 6 7v8c0 7 4.5 11.5 10 14 5.5-2.5 10-7 10-14V7L16 3Z"/><path d="m12 16 3 3 5-6"/></g></symbol>
+    <symbol id="d-building" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 28V6h13v22M19 12h7v16M3 28h26"/><path d="M10 10h1M14 10h1M10 15h1M14 15h1M10 20h1M14 20h1M22 17h1M22 22h1"/></g></symbol>
+    <symbol id="d-box" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M4 10 16 4l12 6v12l-12 6-12-6V10Z"/><path d="m4 10 12 6 12-6M16 16v12"/></g></symbol>
+  </defs>
+</svg>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="top">
+  <div class="header-inner">
+    <a href="#top" class="logo" aria-label="North Star Public Adjusting — home">
+      <img src="assets/northstar-logo.png" alt="North Star Public Adjusting" width="126" height="48">
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="#results">Our Results</a>
+      <a href="#damage-types">Damage Types</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a href="tel:18883975420" class="phone-pill phone-pill--header">
+        <span class="avatar"><img src="assets/avatar.png" alt="" width="35" height="35"></span>
+        <span>1-888-397-5420</span>
+      </a>
+      <a href="#contact" class="btn btn--s">Free claim review</a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg class="ico-burger" width="24" height="24"><use href="#i-burger"/></svg>
+        <svg class="ico-close" width="24" height="24"><use href="#i-close"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile menu (overlay under the header) -->
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <nav aria-label="Mobile">
+    <a href="#results">Our Results</a>
+    <a href="#damage-types">Damage Types</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</div>
+
+<!-- Floating phone (mobile) -->
+<a href="tel:18883975420" class="phone-pill phone-pill--floating" aria-label="Call 1-888-397-5420">
+  <span class="avatar"><img src="assets/avatar.png" alt="" width="48" height="48"></span>
+  <span>1-888-397-5420</span>
+</a>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-stage">
+      <div class="hero-text">
+        <div class="hero-copy">
+          <h1>Property Damage?</h1>
+          <p class="hero-sub">Insurance policies underpay… <strong>We solve that!</strong></p>
+        </div>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn--l">Begin Review <svg width="24" height="24"><use href="#i-arrow-right"/></svg></a>
+          <p class="hero-note">Don’t see your state listed? We are expanding rapidly.<br><a href="#contact">Send us a message</a> to see if we are now in your state.</p>
+        </div>
+      </div>
+      <div class="hero-visual-box">
+        <div class="hero-visual" aria-hidden="true">
+          <img class="globe" src="assets/globe.png" alt="">
+          <span class="loc" style="left:891px;top:426px"><svg width="24" height="24"><use href="#i-pin"/></svg>Georgia</span>
+          <span class="loc" style="left:735px;top:323px"><svg width="24" height="24"><use href="#i-pin"/></svg>Tennessee</span>
+          <span class="loc" style="left:1092px;top:108px"><svg width="24" height="24"><use href="#i-pin"/></svg>New Jersey</span>
+          <span class="loc" style="left:1078px;top:538px"><svg width="24" height="24"><use href="#i-pin"/></svg>Florida</span>
+          <figure class="dmg" style="left:1040px;top:192px;width:97px;height:97px"><img src="assets/damage-1.png" alt=""></figure>
+          <figure class="dmg" style="left:1040px;top:390px;width:114px;height:114px"><img src="assets/damage-2.png" alt=""></figure>
+          <figure class="dmg" style="left:653px;top:403px;width:118px;height:117px"><img src="assets/damage-3.png" alt=""></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INSURERS ============ -->
+  <section class="block">
+    <div class="frame insurers">
+      <div class="section-head center">
+        <h2>We work with all insurance companies</h2>
+        <p>From National Brands to Local Providers</p>
+      </div>
+      <ul class="logos">
+        <li style="--cw:141"><img src="assets/logo-costco.png" alt="Costco" style="--w:102"></li>
+        <li style="--cw:152"><img src="assets/logo-target.png" alt="Target" style="--w:152"></li>
+        <li style="--cw:139"><img src="assets/logo-bestbuy.png" alt="Best Buy" style="--w:100"></li>
+        <li style="--cw:147"><img src="assets/logo-walmart.png" alt="Walmart" style="--w:108"></li>
+        <li style="--cw:98"><img src="assets/logo-homedepot.png" alt="The Home Depot" style="--w:58"></li>
+        <li style="--cw:109"><img src="assets/logo-rcwilley.png" alt="RC Willey" style="--w:70"></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ RESULTS ============ -->
+  <section class="block" id="results">
+    <div class="frame results">
+      <div class="case" aria-roledescription="carousel" aria-label="Case studies">
+        <div class="case-slide" aria-live="polite">
+          <div class="case-head">
+            <div>
+              <h3 class="case-title" data-field="title">Wind &amp; Hail</h3>
+              <p class="case-loc" data-field="location">South Florida</p>
+            </div>
+            <span class="case-badge" data-field="increase">+647%</span>
+          </div>
+          <div class="case-row">
+            <p class="label">Insurer Offered</p>
+            <div class="stars stars--gray" data-field="offeredStars"></div>
+            <p class="amount amount--old" data-field="offered">$32,637</p>
+          </div>
+          <div class="case-row">
+            <p class="label">We Recovered</p>
+            <div class="stars stars--blue" data-field="recoveredStars"></div>
+            <p class="amount amount--new" data-field="recovered">$243,798</p>
+          </div>
+          <p class="case-desc" data-field="description">Hidden structural and roof damage entirely missed in the insurer's initial assessment.</p>
+        </div>
+        <div class="case-nav">
+          <div class="dots" role="tablist"></div>
+          <div class="arrows">
+            <button type="button" class="icon-btn" data-dir="-1" aria-label="Previous case"><svg width="24" height="24"><use href="#i-chevron-left"/></svg></button>
+            <button type="button" class="icon-btn" data-dir="1" aria-label="Next case"><svg width="24" height="24"><use href="#i-chevron-right"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="stat">
+        <div class="stat-text">
+          <h2 class="stat-lead">Policyholders using a public adjuster received an average settlement increase of</h2>
+          <p class="stat-num">7.47x<span>*</span></p>
+          <p class="stat-src">*Per the OPPAGA&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://oppaga.fl.gov/Documents/Reports/10-06.pdf" target="_blank" rel="noopener">Read Article Here ↗</a></p>
+        </div>
+        <a href="#contact" class="btn">Get a Free Policy Review <svg width="24" height="24"><use href="#i-arrow-right"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROCESS ============ -->
+  <section class="block">
+    <div class="frame process">
+      <div class="sparkles" aria-hidden="true"></div>
+      <h2 class="center">We handle the entire process &amp; we make it easy</h2>
+      <div class="benefits">
+        <div class="benefit"><svg class="ico" width="32" height="32"><use href="#i-coins"/></svg><div><h3>Zero</h3><p>Out-of-Pocket Cost</p></div></div>
+        <div class="benefit"><svg class="ico" width="32" height="32"><use href="#i-receipt"/></svg><div><h3>No Fee</h3><p>Until We Win</p></div></div>
+        <div class="benefit"><svg class="ico" width="32" height="32"><use href="#i-case"/></svg><div><h3>35+</h3><p>Years of Combined Experience</p></div></div>
+      </div>
+      <a href="#contact" class="btn">Contact Us Now <svg width="24" height="24"><use href="#i-arrow-right"/></svg></a>
+    </div>
+  </section>
+
+  <!-- ============ DID YOU KNOW ============ -->
+  <section class="block block--light">
+    <div class="frame know">
+      <h2 class="know-title">Did you know?</h2>
+      <div class="insights">
+        <div class="insight"><svg class="ico" width="32" height="32"><use href="#i-document"/></svg><p>A properly <strong>filed claim can consist</strong> of hundreds or even thousands of line items.</p></div>
+        <div class="insight"><svg class="ico" width="32" height="32"><use href="#i-hide"/></svg><p><strong>Hidden damage</strong> can show up months after your insurance company closed the claim.</p></div>
+        <div class="insight"><svg class="ico" width="32" height="32"><use href="#i-wallet"/></svg><p>A single <strong>incorrect statement</strong> that you make to your insurance company can ruin your claim.</p></div>
+        <div class="insight"><svg class="ico" width="32" height="32"><use href="#i-message"/></svg><p>It’s never too late to <strong>contact us</strong>, even after an offer, payment or denial.</p></div>
+      </div>
+      <div class="cta-bar">
+        <p class="cta-bar-text">Get Your FREE Policy Review Now</p>
+        <a href="#contact" class="btn">Submit Your Claim <svg width="24" height="24"><use href="#i-arrow-right"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHY US ============ -->
+  <section class="block" id="about">
+    <div class="frame why">
+      <div class="why-content">
+        <h2>Why us?</h2>
+        <ol class="reasons">
+          <li><span class="num">1</span><div><h3>Handled by Our Senior Experts</h3><p>Your claim is personally handled by our Director of Public Adjusting and CEO, backed by decades of combined experience. We never hand your case off to a junior employee.</p></div></li>
+          <li><span class="num">2</span><div><h3>Technology That Finds More</h3><p>We combine AI-assisted analysis, proprietary software, and advanced inspection tools to uncover hard-to-find damage and build a more complete claim.</p></div></li>
+          <li><span class="num">3</span><div><h3>With You Every Step</h3><p>We are with you every step of the way and place real-time communication, integrity and results at the top of our list of values.</p></div></li>
+        </ol>
+        <a href="#contact" class="btn">Start Now <svg width="24" height="24"><use href="#i-arrow-right"/></svg></a>
+      </div>
+      <div class="why-image"><img src="assets/why-us.png" alt="North Star adjuster inspecting a damaged house with a tablet"></div>
+    </div>
+  </section>
+
+  <!-- ============ DAMAGE TYPES ============ -->
+  <section class="block" id="damage-types">
+    <div class="frame damage">
+      <div class="sparkles sparkles--damage" aria-hidden="true"></div>
+      <div class="damage-head">
+        <h2>Damage types we handle</h2>
+        <p>Residential and commercial — 51 types of loss, from storms to stolen electronics.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Damage categories"></div>
+      <div class="damage-list" id="damage-list"></div>
+      <button type="button" class="show-all">Show all</button>
+    </div>
+    <div class="frame frame--flush">
+      <div class="cta-bar cta-bar--damage">
+        <p class="cta-bar-text">Not sure what your damage falls under?&nbsp; <span>We’ll tell you in a free review.</span></p>
+        <a href="#contact" class="btn btn--l">Submit Your Claim <svg width="24" height="24"><use href="#i-arrow-right"/></svg></a>
+      </div>
+      <div class="damage-spacer"></div>
+    </div>
+  </section>
+
+  <!-- ============ CEO ============ -->
+  <section class="block">
+    <div class="frame ceo">
+      <div class="ceo-content">
+        <svg class="quote" width="59" height="45" viewBox="0 0 59 45" aria-hidden="true"><path fill="#0366ff" d="M59 45H35.4V11.25h11.8V22.5H59V45Zm-35.4 0H0V11.25h11.8V22.5h11.8V45ZM59 11.25H47.2V0H59v11.25Zm-35.4 0H11.8V0h11.8v11.25Z"/></svg>
+        <h2>Message from our CEO</h2>
+        <div class="ceo-msg">
+          <p>Thank you for <strong>considering North Star to handle</strong> your insurance claim.</p>
+          <p>The claims process is full of complexities that can cost you substantially if overlooked or mishandled. <strong>I have a brilliant team</strong> of experts dedicated to ensuring you’re treated fairly and receive everything you are owed.</p>
+          <p>I want you to know that <strong>I will be personally involved in your case and am always just a call or email away.</strong></p>
+        </div>
+        <div class="signature">
+          <div><p class="sig-name">David</p><p class="sig-role">CEO &amp; Co-Founder</p></div>
+          <img src="assets/signature.png" alt="David’s signature" width="144" height="48">
+        </div>
+      </div>
+      <div class="ceo-image"><img src="assets/ceo.png" alt="David, CEO and Co-Founder of North Star"></div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="block">
+    <div class="frame faq">
+      <h2>FAQ</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>What exactly does a public adjuster do?<span class="icon-btn"><svg width="24" height="24"><use href="#i-chevron-down"/></svg></span></summary>
+          <p>A public adjuster is a licensed insurance claims professional who works exclusively for you — the property owner — not the insurance company. We inspect your damage, document everything thoroughly, prepare your claim, file all paperwork, and negotiate directly with your insurer to maximize your settlement. We're your expert, your advocate, and your claim manager from start to finish.</p>
+        </details>
+        <details>
+          <summary>How is a public adjuster different from the insurance company's adjuster?<span class="icon-btn"><svg width="24" height="24"><use href="#i-chevron-down"/></svg></span></summary>
+          <p class="todo">Answer copy to be added.</p>
+        </details>
+        <details>
+          <summary>How much does a public adjuster cost?<span class="icon-btn"><svg width="24" height="24"><use href="#i-chevron-down"/></svg></span></summary>
+          <p class="todo">Answer copy to be added.</p>
+        </details>
+        <details>
+          <summary>Is it worth it to hire a public adjuster if I'm paying a percentage?<span class="icon-btn"><svg width="24" height="24"><use href="#i-chevron-down"/></svg></span></summary>
+          <p class="todo">Answer copy to be added.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT CTA ============ -->
+  <section class="block block--blue" id="contact">
+    <div class="frame contact">
+      <h2 class="contact-title">Insurance companies underpay.<br>We solve that!</h2>
+      <form class="claim-form" novalidate>
+        <h3>See your true claim value</h3>
+        <div class="fields">
+          <label class="field">
+            <span class="sr-only">ZIP code</span>
+            <input type="text" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="ZIP code" pattern="\d{5}" required>
+            <svg width="24" height="24"><use href="#i-arrow-up-right"/></svg>
+          </label>
+          <label class="field">
+            <span class="sr-only">Damage type</span>
+            <select name="damage" required>
+              <option value="" selected disabled>Damage type</option>
+            </select>
+            <svg width="24" height="24"><use href="#i-arrow-up-right"/></svg>
+          </label>
+        </div>
+        <button type="submit" class="btn btn--l">Submit Your Claim <svg width="24" height="24"><use href="#i-arrow-right"/></svg></button>
+        <p class="form-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="frame footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div>
+          <img src="assets/northstar-logo.png" alt="North Star Public Adjusting" width="191" height="73">
+          <p>Licensed public adjusters fighting for the full insurance settlement you deserve. No upfront cost. Contingency-only. 35+ years combined experience.</p>
+        </div>
+        <ul class="contacts">
+          <li><svg width="24" height="24"><use href="#i-phone"/></svg><a href="tel:18883975420">1-888-397-5420</a></li>
+          <li><svg width="24" height="24"><use href="#i-pin"/></svg><span>7051 W Commercial Blvd Suite 3A Tamarac, FL 33319</span></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <div class="col">
+          <div><h4>Services</h4><a href="#">Hail Damage Claims</a><a href="#">Wind Damage Claims</a><a href="#">Water Damage Claims</a><a href="#">Roof Damage Claims</a><a href="#">Storm Damage Claims</a><a href="#">Hurricane Claims</a><a href="#">Commercial Property</a><a href="#">Residential Property</a></div>
+          <div><h4>Georgia</h4><a href="#">Georgia Public Adjuster</a><a href="#">Atlanta Metro</a><a href="#">Savannah &amp; Coastal GA</a><a href="#">Augusta Area</a><a href="#">North Georgia</a></div>
+        </div>
+        <div class="col">
+          <div><h4>Tennessee</h4><a href="#">Tennessee Public Adjuster</a><a href="#">Brentwood</a><a href="#">Franklin</a><a href="#">Murfreesboro</a><a href="#">Murfreesboro</a><a href="#">Hendersonville</a></div>
+          <div><h4>New Jersey</h4><a href="#">New Jersey Public Adjuster</a><a href="#">Northern NJ / Bergen County</a><a href="#">Jersey Shore / Monmouth</a><a href="#">South Jersey / Camden</a><a href="#">Atlantic City Area</a></div>
+        </div>
+        <div class="col">
+          <div><h4>Florida</h4><a href="#">Florida Public Adjuster</a><a href="#">Miami-Dade County</a><a href="#">Broward County</a><a href="#">Palm Beach County</a><a href="#">Palm Beach County</a><a href="#">Fort Lauderdale</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>© 2026 North Star Public Adjusting. All rights reserved. Licensed in Tennessee, Florida, Georgia &amp; New Jersey.</p>
+      <p><a href="#">Privacy</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#">Terms</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
