@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>North Star Public Adjusting — Property Damage Claims</title>
-  <meta name="claude:search" content="Homepage for a public adjusting company that helps property owners with insurance claims. Visitors read case results, see damage types by category, open an FAQ and submit a claim form. Clean white and blue layout with a dotted globe hero, thin guide lines and a floating call button on phones.">
+  <meta name="claude:search" content="Homepage for a public adjusting company that helps property owners with insurance claims. Visitors read case results, see damage types by category, open an FAQ and submit a claim form. Clean white and blue layout with an interactive state globe in the hero, thin guide lines and a floating call button on phones.">
   <meta name="description" content="Licensed public adjusters fighting for the full insurance settlement you deserve. No upfront cost. Contingency-only.">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
@@ -69,7 +69,6 @@
       <a href="#results">Our Results</a>
       <a href="#damage-types">Damage Types</a>
       <a href="#about">About</a>
-      <a href="#contact">Contact</a>
     </nav>
     <div class="header-actions">
       <a href="tel:18883975420" class="phone-pill phone-pill--header">
@@ -91,7 +90,6 @@
     <a href="#results">Our Results</a>
     <a href="#damage-types">Damage Types</a>
     <a href="#about">About</a>
-    <a href="#contact">Contact</a>
   </nav>
 </div>
 
@@ -103,32 +101,72 @@
 
 <main>
   <!-- ============ HERO ============ -->
+  <!-- Scroll scene (desktop): hero → case study slides in from the right → stat slides in from the left.
+       The hero is sticky inside .scene; script.js drives the motion from the scroll position. -->
+  <div class="scene" id="scene">
   <section class="hero">
     <div class="hero-stage">
       <div class="hero-text">
         <div class="hero-copy">
-          <h1>Property Damage?</h1>
-          <p class="hero-sub">Insurance policies underpay… <strong>We solve that!</strong></p>
+          <h1 class="rv" style="--i:0">Property Damage?</h1>
+          <p class="hero-sub rv" style="--i:1">Insurance policies underpay… <strong>We solve that!</strong></p>
         </div>
-        <div class="hero-cta">
+        <div class="hero-cta rv" style="--i:2">
           <a href="#contact" class="btn btn--l">Begin Review <svg width="24" height="24"><use href="#i-arrow-right"/></svg></a>
-          <p class="hero-note">Don’t see your state listed? We are expanding rapidly.<br><a href="#contact">Send us a message</a> to see if we are now in your state.</p>
         </div>
       </div>
-      <div class="hero-visual-box">
-        <div class="hero-visual" aria-hidden="true">
-          <img class="globe" src="assets/globe.png" alt="">
-          <span class="loc" style="left:891px;top:426px"><svg width="24" height="24"><use href="#i-pin"/></svg>Georgia</span>
-          <span class="loc" style="left:735px;top:323px"><svg width="24" height="24"><use href="#i-pin"/></svg>Tennessee</span>
-          <span class="loc" style="left:1092px;top:108px"><svg width="24" height="24"><use href="#i-pin"/></svg>New Jersey</span>
-          <span class="loc" style="left:1078px;top:538px"><svg width="24" height="24"><use href="#i-pin"/></svg>Florida</span>
-          <figure class="dmg" style="left:1040px;top:192px;width:97px;height:97px"><img src="assets/damage-1.png" alt=""></figure>
-          <figure class="dmg" style="left:1040px;top:390px;width:114px;height:114px"><img src="assets/damage-2.png" alt=""></figure>
-          <figure class="dmg" style="left:653px;top:403px;width:118px;height:117px"><img src="assets/damage-3.png" alt=""></figure>
+      <!-- State labels + damage photos over the map (Figma "Scroll 4"); appear last, drift with parallax on scroll -->
+      <div class="hero-pins" aria-hidden="true">
+        <div class="pin" style="left:762px;top:274px;--d:1.25"><span class="loc rv" style="--i:4"><svg width="24" height="24"><use href="#i-pin"/></svg>Tennessee</span></div>
+        <div class="pin" style="left:918px;top:377px;--d:1.15"><span class="loc rv" style="--i:5"><svg width="24" height="24"><use href="#i-pin"/></svg>Georgia</span></div>
+        <div class="pin" style="left:1105px;top:489px;--d:1.35"><span class="loc rv" style="--i:6"><svg width="24" height="24"><use href="#i-pin"/></svg>Florida</span></div>
+        <div class="pin" style="left:1119px;top:59px;--d:1.2"><span class="loc rv" style="--i:7"><svg width="24" height="24"><use href="#i-pin"/></svg>New Jersey</span></div>
+        <div class="pin" style="left:680px;top:354px;--d:1.5"><figure class="dmg rv" style="--i:8;width:118px;height:117px"><video src="assets/video/dmg-tornado-1.mp4" poster="assets/video/dmg-tornado-1.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video></figure></div>
+        <div class="pin" style="left:1067px;top:143px;--d:1.4"><figure class="dmg rv" style="--i:9;width:97px;height:97px"><video src="assets/video/dmg-flood.mp4" poster="assets/video/dmg-flood.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video></figure></div>
+        <div class="pin" style="left:1067px;top:341px;--d:1.6"><figure class="dmg rv" style="--i:10;width:114px;height:114px"><video src="assets/video/dmg-tornado-2.mp4" poster="assets/video/dmg-tornado-2.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video></figure></div>
+      </div>
+      <div class="case scene-case" id="results" aria-roledescription="carousel" aria-label="Case studies">
+        <div class="case-slide" aria-live="polite">
+          <div class="case-head rv" style="--i:0">
+            <div>
+              <h3 class="case-title" data-field="title">Wind &amp; Hail</h3>
+              <p class="case-loc" data-field="location">South Florida</p>
+            </div>
+            <span class="case-badge" data-field="increase" data-count>+647%</span>
+          </div>
+          <div class="case-row rv" style="--i:1">
+            <p class="label">Insurer Offered</p>
+            <div class="stars stars--gray" data-field="offeredStars"></div>
+            <p class="amount amount--old" data-field="offered" data-count>$32,637</p>
+          </div>
+          <div class="case-row rv" style="--i:3">
+            <p class="label">We Recovered</p>
+            <div class="stars stars--blue" data-field="recoveredStars"></div>
+            <p class="amount amount--new" data-field="recovered" data-count>$243,798</p>
+          </div>
+          <p class="case-desc rv" style="--i:5" data-field="description">Hidden structural and roof damage entirely missed in the insurer's initial assessment.</p>
+          <p class="case-note rv" style="--i:6" hidden>Sample figures — real case coming soon.</p>
         </div>
+        <div class="case-nav rv" style="--i:7">
+          <div class="dots" role="tablist"></div>
+          <div class="arrows">
+            <button type="button" class="icon-btn" data-dir="-1" aria-label="Previous case"><svg width="24" height="24"><use href="#i-chevron-left"/></svg></button>
+            <button type="button" class="icon-btn" data-dir="1" aria-label="Next case"><svg width="24" height="24"><use href="#i-chevron-right"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="stat scene-stat">
+        <div class="stat-text">
+          <h2 class="stat-lead rv" style="--i:0">Policyholders using a public adjuster received an average settlement increase of</h2>
+          <p class="stat-num rv" style="--i:1"><span class="stat-count" data-count>7.47</span>x<span class="ast">*</span></p>
+          <p class="stat-src rv" style="--i:2">*Per the OPPAGA&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://oppaga.fl.gov/Documents/Reports/10-06.pdf" target="_blank" rel="noopener">Read Article Here ↗</a></p>
+        </div>
+        <a href="#contact" class="btn rv" style="--i:3">Get a Free Policy Review <svg width="24" height="24"><use href="#i-arrow-right"/></svg></a>
       </div>
     </div>
+    <div class="hero-globe" id="hero-globe"></div>
   </section>
+  </div>
 
   <!-- ============ INSURERS ============ -->
   <section class="block">
@@ -148,58 +186,14 @@
     </div>
   </section>
 
-  <!-- ============ RESULTS ============ -->
-  <section class="block" id="results">
-    <div class="frame results">
-      <div class="case" aria-roledescription="carousel" aria-label="Case studies">
-        <div class="case-slide" aria-live="polite">
-          <div class="case-head">
-            <div>
-              <h3 class="case-title" data-field="title">Wind &amp; Hail</h3>
-              <p class="case-loc" data-field="location">South Florida</p>
-            </div>
-            <span class="case-badge" data-field="increase">+647%</span>
-          </div>
-          <div class="case-row">
-            <p class="label">Insurer Offered</p>
-            <div class="stars stars--gray" data-field="offeredStars"></div>
-            <p class="amount amount--old" data-field="offered">$32,637</p>
-          </div>
-          <div class="case-row">
-            <p class="label">We Recovered</p>
-            <div class="stars stars--blue" data-field="recoveredStars"></div>
-            <p class="amount amount--new" data-field="recovered">$243,798</p>
-          </div>
-          <p class="case-desc" data-field="description">Hidden structural and roof damage entirely missed in the insurer's initial assessment.</p>
-        </div>
-        <div class="case-nav">
-          <div class="dots" role="tablist"></div>
-          <div class="arrows">
-            <button type="button" class="icon-btn" data-dir="-1" aria-label="Previous case"><svg width="24" height="24"><use href="#i-chevron-left"/></svg></button>
-            <button type="button" class="icon-btn" data-dir="1" aria-label="Next case"><svg width="24" height="24"><use href="#i-chevron-right"/></svg></button>
-          </div>
-        </div>
-      </div>
-      <div class="stat">
-        <div class="stat-text">
-          <h2 class="stat-lead">Policyholders using a public adjuster received an average settlement increase of</h2>
-          <p class="stat-num">7.47x<span>*</span></p>
-          <p class="stat-src">*Per the OPPAGA&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://oppaga.fl.gov/Documents/Reports/10-06.pdf" target="_blank" rel="noopener">Read Article Here ↗</a></p>
-        </div>
-        <a href="#contact" class="btn">Get a Free Policy Review <svg width="24" height="24"><use href="#i-arrow-right"/></svg></a>
-      </div>
-    </div>
-  </section>
-
   <!-- ============ PROCESS ============ -->
   <section class="block">
     <div class="frame process">
-      <div class="sparkles" aria-hidden="true"></div>
       <h2 class="center">We handle the entire process &amp; we make it easy</h2>
       <div class="benefits">
         <div class="benefit"><svg class="ico" width="32" height="32"><use href="#i-coins"/></svg><div><h3>Zero</h3><p>Out-of-Pocket Cost</p></div></div>
         <div class="benefit"><svg class="ico" width="32" height="32"><use href="#i-receipt"/></svg><div><h3>No Fee</h3><p>Until We Win</p></div></div>
-        <div class="benefit"><svg class="ico" width="32" height="32"><use href="#i-case"/></svg><div><h3>35+</h3><p>Years of Combined Experience</p></div></div>
+        <div class="benefit"><svg class="ico" width="32" height="32"><use href="#i-case"/></svg><div><h3 data-count>35+</h3><p>Years of Combined Experience</p></div></div>
       </div>
       <a href="#contact" class="btn">Contact Us Now <svg width="24" height="24"><use href="#i-arrow-right"/></svg></a>
     </div>
@@ -351,11 +345,11 @@
           <div><h4>Georgia</h4><a href="#">Georgia Public Adjuster</a><a href="#">Atlanta Metro</a><a href="#">Savannah &amp; Coastal GA</a><a href="#">Augusta Area</a><a href="#">North Georgia</a></div>
         </div>
         <div class="col">
-          <div><h4>Tennessee</h4><a href="#">Tennessee Public Adjuster</a><a href="#">Brentwood</a><a href="#">Franklin</a><a href="#">Murfreesboro</a><a href="#">Murfreesboro</a><a href="#">Hendersonville</a></div>
+          <div><h4>Tennessee</h4><a href="#">Tennessee Public Adjuster</a><a href="#">Brentwood</a><a href="#">Franklin</a><a href="#">Murfreesboro</a><a href="#">Hendersonville</a></div>
           <div><h4>New Jersey</h4><a href="#">New Jersey Public Adjuster</a><a href="#">Northern NJ / Bergen County</a><a href="#">Jersey Shore / Monmouth</a><a href="#">South Jersey / Camden</a><a href="#">Atlantic City Area</a></div>
         </div>
         <div class="col">
-          <div><h4>Florida</h4><a href="#">Florida Public Adjuster</a><a href="#">Miami-Dade County</a><a href="#">Broward County</a><a href="#">Palm Beach County</a><a href="#">Palm Beach County</a><a href="#">Fort Lauderdale</a></div>
+          <div><h4>Florida</h4><a href="#">Florida Public Adjuster</a><a href="#">Miami-Dade County</a><a href="#">Broward County</a><a href="#">Palm Beach County</a><a href="#">Fort Lauderdale</a></div>
         </div>
       </div>
     </div>
@@ -367,5 +361,27 @@
 </footer>
 
 <script src="script.js"></script>
+<script type="module">
+  import { createStateGlobe } from './state-globe.js';
+  window.heroGlobe = createStateGlobe(document.getElementById('hero-globe'), {
+    states: ['Tennessee', 'Georgia', 'Florida', 'New Jersey', 'Delaware'],
+    color: '#0366ff',
+    colorHover: '#125fd8',
+    idle: '#0366ff', idleHover: '#125fd8', idleTint: '#e8eefc', idleTintHover: '#d6e2fb',   // frame 1: all states blue (script.js switches this)
+    ocean: '#f5f5f7',              // same as the hero background, so the sea blends in
+    view: { center: [-84.8, 33], zoom: 6.9 },   // South-East US, as in the Figma frame
+    panLimit: { lon: 3, lat: 2.5 },             // drag only a little, so all 5 states stay on screen
+    minZoom: 6.9, maxZoom: 6.9,                 // zoom switched off
+    dotLevel: 3,                                // same dot grid at every screen size
+    controls: false,
+    tooltip: false,                             // no state-name bubble on hover
+    interactive: 'selected',                    // only the 5 states react to hover and clicks; others do nothing
+    // The selected state turns blue and the case study on the right switches to it
+    onSelect: (area) => { if (area && window.showStateCase) window.showStateCase(area.name); },
+    // Clicking one of the 5 states also scrolls the scene to the case study
+    onClick: (state) => { if (state && state.chosen && window.sceneGoTo) window.sceneGoTo(1); },
+  });
+  window.dispatchEvent(new Event('scroll'));   // let the scene apply the right map colours now that the map exists
+</script>
 </body>
 </html>

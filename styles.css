@@ -114,6 +114,11 @@ h2 { font-size: 40px; line-height: 1.2; letter-spacing: -1.2px; }
 }
 .logo img { width: 126px; height: auto; }
 .main-nav { display: flex; gap: clamp(28px, 3.33vw, 48px); margin-left: clamp(40px, 5.55vw, 80px); }
+/* nav sits centred in the free space between the logo and the phone + button */
+@media (min-width: 1024px) {
+  .main-nav { flex: 1; justify-content: center; margin-left: 0; padding-inline: 24px; }
+  .header-actions { margin-left: 0; }
+}
 .main-nav a { color: var(--secondary); transition: color .2s; }
 .main-nav a:hover { color: var(--blue); }
 .header-actions { display: flex; align-items: center; gap: 12px; margin-left: auto; }
@@ -132,7 +137,7 @@ h2 { font-size: 40px; line-height: 1.2; letter-spacing: -1.2px; }
   --s: 1;
   position: relative; overflow: hidden;
   height: calc(720px * var(--s));
-  background: var(--light); border-bottom: 1px solid var(--mist);
+  background: #f5f5f7; border-bottom: 1px solid var(--mist);
 }
 .hero-stage {
   position: absolute; top: 0; left: 50%;
@@ -140,7 +145,7 @@ h2 { font-size: 40px; line-height: 1.2; letter-spacing: -1.2px; }
   transform: translateX(-50%) scale(var(--s)); transform-origin: top center;
 }
 .hero-stage::before, .hero-stage::after {
-  content: ""; position: absolute; top: 0; bottom: 0; width: 1px; background: var(--mist); z-index: 1;
+  display: none; content: ""; position: absolute; top: 0; bottom: 0; width: 1px; background: var(--mist); z-index: 1;
 }
 .hero-stage::before { left: 80px; }
 .hero-stage::after { left: 1360px; }
@@ -156,27 +161,94 @@ h2 { font-size: 40px; line-height: 1.2; letter-spacing: -1.2px; }
 .hero-note { font-size: 12px; line-height: 1.6; }
 .hero-note a { color: var(--blue); font-weight: 600; letter-spacing: .24px; }
 .hero-note a:hover { text-decoration: underline; }
-.hero-visual-box { position: absolute; inset: 0; overflow: hidden; }
-.hero-visual { position: absolute; left: 0; top: 0; width: 1440px; height: 720px; transform-origin: 0 0; }
-.globe {
-  position: absolute; left: 304.5px; top: -60.6px; width: 1136px; height: 800px; max-width: none;
-  -webkit-mask-image: radial-gradient(ellipse 56% 62% at 56% 52%, #000 45%, rgba(0,0,0,.35) 78%, transparent 100%);
-          mask-image: radial-gradient(ellipse 56% 62% at 56% 52%, #000 45%, rgba(0,0,0,.35) 78%, transparent 100%);
+.hero-globe {
+  position: absolute; z-index: 1; top: 0; right: 0; width: 55%; height: 100%;
+  /* fade-in on the left edge, like the gradient over the map in Figma (solid at x 694 → clear at 864) */
+  -webkit-mask-image: linear-gradient(90deg, transparent 6.75%, #000 28%, #000 94%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 6.75%, #000 28%, #000 94%, transparent 100%);
 }
-.globe-fade { display: none; }
+
+/* ---------- Scroll scene (desktop) ----------
+   --t1: hero → case study (0…1), --t2: case → stat (0…1). Set by script.js from scroll position. */
+.scene { position: relative; }
+/* reserve the scene's scroll length before script.js measures it, so the page below does not shift on load */
+@media (min-width: 1024px) { .scene { height: calc(min(720px, 50vw) + 1801px); } }
+/* short white fade that hides the jump between the scene and block 4 (script.js) */
+.jump-veil { position: fixed; left: 0; right: 0; bottom: 0; top: 80px; z-index: 40; background: #fff;
+  opacity: 0; pointer-events: none; transition: opacity .28s ease; }
+.jump-veil.is-on { opacity: 1; transition-duration: .14s; }
+.hero { --t1: 0; --t2: 0; position: sticky; top: var(--header-h); }
+.hero-stage { z-index: 2; pointer-events: none; }
+.hero-stage > * { pointer-events: auto; }
+.hero-stage > .is-off { pointer-events: none; }
+.hero-text { transform: translateX(calc(var(--t1) * -620px)); opacity: calc(1 - var(--t1) * 1.6); }
+.hero-stage .scene-case {
+  position: absolute; left: 958px; top: 59px; width: 411px;
+  padding: 0; background: none; gap: 40px;
+  /* in from the right on step 1; on step 2 it drifts left and fades while the stat takes its place */
+  transform: translateX(calc((1 - var(--t1)) * 560px - var(--t2) * 160px)); opacity: calc(var(--t1) - var(--t2) * 2.5);
+}
+.hero-stage .scene-stat {
+  /* Figma "Scroll 6": right column, in from the right */
+  position: absolute; left: 870px; top: 59px; width: 506px; height: 560px; padding: 0; gap: 0;
+  transform: translateX(calc((1 - var(--t2)) * 560px)); opacity: var(--t2);
+}
+.scene-stat .stat-num { font-size: 200px; }
+.hero-globe { transform: translate(calc((var(--t1) * -620px + var(--pp2, 0) * -45px + var(--px, 0) * -5px) * var(--s)),
+                                    calc(var(--py, 0) * -3px * var(--s))); }
+/* --px / --py (-1…1) follow the mouse (script.js): the map shifts a little, the pins more (by depth --d) = parallax */  /* map moves on step 1; on step 2 it only nudges and settles back (--pp2) */
+
+/* ---------- Map pins on frame 1 (state labels + damage photos) ---------- */
+.hero-pins { position: absolute; inset: 0; pointer-events: none; }
+.hero-stage > .hero-pins { pointer-events: none; }
+.pin {
+  position: absolute;
+  /* moves with the map and stays on frames 2–3; while the map slides, each pin runs a little
+     ahead (--d, --pp = 0 → 1 → 0 during the slide), which gives the parallax depth */
+  transform: translate(calc(var(--t1) * -620px + var(--pp, 0) * (var(--d, 1.2) - 1) * -260px
+                             + var(--pp2, 0) * (-45px + (var(--d, 1.2) - 1) * -160px)
+                             + var(--px, 0) * (-5px + (var(--d, 1.2) - 1) * -16px)),
+                        calc(var(--py, 0) * (-3px + (var(--d, 1.2) - 1) * -10px)));
+}
 .loc {
-  position: absolute; display: inline-flex; align-items: center; gap: 8px;
-  padding: 8px 16px 8px 8px;
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px 8px 8px;
   background: var(--white); border: 1px solid var(--mist); border-radius: 50px;
   box-shadow: 0 6px 13.3px rgba(0,0,0,.05);
   font-weight: 600; letter-spacing: -.48px; color: var(--secondary); white-space: nowrap;
 }
-.loc svg { color: var(--gray); }
-.dmg { position: absolute; filter: drop-shadow(0 4px 7.5px rgba(0,0,0,.12)); }
-.dmg img { position: absolute; inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); object-fit: cover; }
+.loc svg { color: var(--gray); flex: none; }
+.dmg { position: relative; display: block; filter: drop-shadow(0 4px 7.5px rgba(0,0,0,.12)); }
+.dmg img, .dmg video { position: absolute; inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); object-fit: cover; display: block; background: #d4d4d8; }
 .dmg::before, .dmg::after { content: ""; position: absolute; width: 6px; height: 6px; border: 0 solid var(--blue); }
 .dmg::before { left: 0; top: 0; border-top-width: 1.5px; border-left-width: 1.5px; }
 .dmg::after { right: -3px; bottom: -3px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+.hero-pins .rv { transform: translateY(14px) scale(.96); }
+.hero-pins.is-shown .rv { transform: none; transition-delay: calc(300ms + var(--i, 0) * 110ms); }
+/* damage photos grow from small to their size when they appear */
+.hero-pins .dmg.rv { transform: scale(.35); transform-origin: 50% 50%;
+  transition: opacity .45s ease, transform .9s cubic-bezier(.2, .9, .25, 1), scale .75s cubic-bezier(.22, .61, .36, 1); }
+.hero-pins.is-shown .dmg.rv { transform: none;
+  transition-delay: calc(300ms + var(--i, 0) * 110ms), calc(300ms + var(--i, 0) * 110ms), 0s; }
+/* hover: the video grows a little (own "scale" property, so it never fights the entrance animation) */
+.hero-pins .dmg { pointer-events: auto; }
+.hero-pins .pin:has(.dmg:hover) { z-index: 2; }
+@media (hover: hover) { .hero-pins .dmg:hover { scale: 1.3; } }
+
+/* ---------- Entrance animations (blocks 1–3) ----------
+   .rv elements slide up into place when their block gets .is-shown (script.js); --i sets the order. */
+.rv {
+  opacity: 0; transform: translateY(22px);
+  transition: opacity .5s ease, transform .7s cubic-bezier(.2, .75, .25, 1);
+}
+.is-shown .rv { opacity: 1; transform: none; transition-delay: calc(var(--i, 0) * 80ms); }
+.stars svg { transform: scale(0) rotate(-45deg); transition: transform .45s cubic-bezier(.3, 1.6, .5, 1); }
+.is-shown .stars svg { transform: none; transition-delay: calc(180ms + var(--k, 0) * 55ms); }
+/* block 4 and below: script.js adds .reveal, then .is-in when the element scrolls into view */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .8s cubic-bezier(.2, .75, .25, 1); }
+.reveal.reveal--img { transform: translateY(28px) scale(.97); }
+.reveal.is-in { opacity: 1; transform: none; }
+.stat-count { font-variant-numeric: tabular-nums; }
+.case-badge, .amount { font-variant-numeric: tabular-nums; }
 
 /* ---------- Insurers ---------- */
 .insurers { display: flex; flex-direction: column; align-items: center; gap: 48px; padding: 100px 0; }
@@ -211,6 +283,8 @@ h2 { font-size: 40px; line-height: 1.2; letter-spacing: -1.2px; }
 .amount--old { font-size: 32px; letter-spacing: -.96px; text-decoration: line-through; }
 .amount--new { font-size: 64px; letter-spacing: -1.92px; }
 .case-desc { max-width: 364px; }
+.case-note { margin-top: -28px; font-size: 12px; color: var(--muted); font-style: italic; }
+.case-note[hidden] { display: none; }
 .case-nav { display: flex; align-items: center; justify-content: space-between; }
 .dots { display: flex; gap: 8px; }
 .dots button { width: 6px; height: 6px; padding: 0; border: 0; border-radius: 50%; background: var(--gray); cursor: pointer; }
@@ -225,7 +299,7 @@ h2 { font-size: 40px; line-height: 1.2; letter-spacing: -1.2px; }
   font-weight: 600; color: var(--black); line-height: .9; white-space: nowrap;
   font-size: clamp(96px, calc(200px - (1440px - 100vw) * .17), 200px); letter-spacing: -.03em;
 }
-.stat-num span { font-size: .2em; letter-spacing: -.03em; }
+.stat-num .ast { font-size: .2em; letter-spacing: -.03em; }
 .stat-src { font-size: 14px; line-height: 1.3; letter-spacing: -.42px; color: var(--muted); }
 .stat-src a { text-decoration: underline; text-underline-offset: 2px; }
 .stat-src a:hover { color: var(--blue); }
@@ -277,9 +351,13 @@ h2 { font-size: 40px; line-height: 1.2; letter-spacing: -1.2px; }
   border: 1px solid var(--mist); border-radius: 50%;
   font-size: 14px; font-weight: 600; letter-spacing: .28px; color: var(--secondary);
 }
+/* dashed connector: runs from under each number down to the next one, and draws itself in when the block is reached */
 .reasons li:not(:last-child)::before {
-  content: ""; position: absolute; left: 15.5px; top: 56px; height: 57px; border-left: 1px dashed var(--gray);
+  content: ""; position: absolute; left: 15.5px; top: 40px; bottom: -24px; border-left: 1px dashed var(--gray);
+  transform: scaleY(0); transform-origin: top; transition: transform .9s cubic-bezier(.3, .05, .15, 1);
 }
+.reasons.is-shown li:not(:last-child)::before { transform: scaleY(1); }
+.reasons.is-shown li:nth-child(2)::before { transition-delay: .6s; }
 .reasons h3 { font-size: 24px; line-height: 1.2; letter-spacing: -.72px; margin-bottom: 8px; }
 .reasons p { max-width: 488px; }
 .why-image { position: relative; z-index: 1; height: 585px; overflow: hidden; }
@@ -457,12 +535,32 @@ h2 { font-size: 40px; line-height: 1.2; letter-spacing: -1.2px; }
   .hero::before, .hero::after { content: ""; position: absolute; top: 0; bottom: 0; width: 1px; background: var(--mist); z-index: 2; }
   .hero::before { left: 8px; }
   .hero::after { right: 8px; }
-  .hero-stage { position: static; width: auto; height: auto; transform: none; padding: 32px 24px 0; }
   .hero-stage::before, .hero-stage::after { display: none; }
   .hero-text { position: relative; left: auto; top: auto; width: auto; gap: 32px; }
+  .hero-stage { position: static; width: auto; height: auto; transform: none; }
   .hero-copy { gap: 16px; }
   .hero h1 { font-size: 56px; line-height: 1.2; letter-spacing: -1.12px; }
-  .hero-visual-box { position: relative; inset: auto; margin: 18px -16px 0; aspect-ratio: 377 / 343; z-index: 1; }
+  .hero-globe { position: relative; left: auto !important; top: auto !important; width: auto !important; height: clamp(340px, 105vw, 460px) !important; margin: 24px 8px 0;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 18%); mask-image: linear-gradient(180deg, transparent 0, #000 18%); }
+
+  /* scene → plain stacked blocks on mobile */
+  /* a vertical swipe on the map scrolls the page (sideways drag still moves the map) */
+  .hero-globe canvas { touch-action: pan-y !important; }
+  /* state labels + photos over the map (block 1 only); script.js lays the box over the map */
+  .hero-pins { position: absolute; inset: auto; order: 2; z-index: 3; }
+  .hero-pins .pin {
+    left: calc(50% + var(--mx) * var(--k, .5)) !important; top: calc(50% + var(--my) * var(--k, .5)) !important;
+    transform: scale(.66); transform-origin: 0 0;
+  }
+  .hero { position: relative; top: auto; display: flex; flex-direction: column; }
+  .hero-stage { display: contents; }
+  .hero-text { order: 1; padding: 32px 24px 0; transform: none; opacity: 1; }
+  .hero-globe { order: 2; transform: none; }
+  .hero-stage .scene-case, .hero-stage .scene-stat { position: static; width: auto; height: auto; transform: none; opacity: 1; }
+  .hero-stage .scene-case { order: 3; margin: 32px 8px 0; padding: 64px 24px; background: var(--light); }
+  .hero-stage .scene-stat { order: 4; margin: 0 8px; padding: 64px 16px; gap: 40px; background: var(--white); }
+  .scene-stat::before { display: none; }
+  .scene-stat .stat-num { font-size: 100px; }
 
   /* insurers */
   .insurers { padding: 64px 0; gap: 32px; }
@@ -477,7 +575,7 @@ h2 { font-size: 40px; line-height: 1.2; letter-spacing: -1.2px; }
   .stat-text { gap: 24px; }
   .stat-lead { font-size: 24px; letter-spacing: -.72px; }
   .stat-num { font-size: 100px; letter-spacing: -3px; }
-  .stat-num span { font-size: 40px; letter-spacing: -1.2px; }
+  .stat-num .ast { font-size: 40px; letter-spacing: -1.2px; }
   .case { padding: 64px 24px; gap: 32px; border-top: 1px solid var(--mist); }
   .case-slide { gap: 32px; }
   .case-title { font-size: 18px; line-height: 1.6; letter-spacing: -.54px; }
@@ -505,7 +603,6 @@ h2 { font-size: 40px; line-height: 1.2; letter-spacing: -1.2px; }
   .why::after { display: none; }
   .why-content { padding: 0 16px; gap: 32px; }
   .reasons h3 { font-size: 18px; line-height: 1.6; letter-spacing: -.54px; }
-  .reasons li:not(:last-child)::before { height: calc(100% - 56px); }
   .why-image { height: 320px; }
   .why-image img { object-position: 60% 30%; }
 
@@ -555,6 +652,7 @@ h2 { font-size: 40px; line-height: 1.2; letter-spacing: -1.2px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .rv, .stars svg, .reasons li::before { opacity: 1 !important; transform: none !important; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
